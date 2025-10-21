@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flappy Bird JS Deluxe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Indicatore difficoltà -->
+  <div id="difficultyIndicator"></div>
+
+  <!-- Pulsanti audio -->
+  <button id="muteBtn">🔊</button>
+  <button id="muteMusicBtn">🎵</button>
+
+  <!-- Canvas di gioco -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- 🐦 PANNELLO LATERALE SELEZIONE UCCELLO -->
+<div id="birdPanel">
+  <div class="bird-header">
+    <h2>Scegli il tuo Uccello</h2>
+    <button id="closeBirdPanel">✖</button>
+  </div>
+
+  <div id="birdSelector">
+    <img src="img/bird1.png" data-bird="img/bird1.png" class="bird-option selected">
+    <img src="img/bird2.png" data-bird="img/bird2.png" class="bird-option">
+    <img src="img/bird3.png" data-bird="img/bird3.png" class="bird-option">
+    <img src="img/bird4.png" data-bird="img/bird4.png" class="bird-option">
+    <img src="img/bird5.png" data-bird="img/bird5.png" class="bird-option">
+    <img src="img/bird6.png" data-bird="img/bird6.png" class="bird-option">
+    <img src="img/bird7.png" data-bird="img/bird7.png" class="bird-option">
+    <img src="img/bird8.png" data-bird="img/bird8.png" class="bird-option">
+    <img src="img/bird9.png" data-bird="img/bird9.png" class="bird-option">
+    <img src="img/bird10.png" data-bird="img/bird10.png" class="bird-option">
+  </div>
+</div>
+
+
+  <!-- CLASSIFICA -->
+  <div id="leaderboard">
+    <h3>🏆 Classifica</h3>
+    <ul id="scoreList"></ul>
+  </div>
+
+  <!-- 📜 CLASSIFICA COMPLETA -->
+<div id="fullLeaderboard">
+  <h2>🏆 Classifica Completa</h2>
+  <div class="tabs">
+    <button class="tab active" data-mode="Facile">🟢 Facile</button>
+    <button class="tab" data-mode="Normale">🟡 Normale</button>
+    <button class="tab" data-mode="Difficile">🔴 Difficile</button>
+  </div>
+  <ul id="leaderboardList"></ul>
+  <button id="closeLeaderboard">Chiudi</button>
+</div>
+
+<!-- 🔘 Bottone per aprirla -->
+<button id="openLeaderboard" style="
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 50;
+  background: gold;
+  color: black;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px gold;
+">🏅 Classifica</button>
+
+
+  <!-- MENU PRINCIPALE -->
+  <div id="menu">
+    <h1>Flappy Bird JS</h1>
+    <p id="playerDisplay" style="margin-top: 10px; font-size: 18px; color: #fff;"></p>
+    <button id="changeNameBtn">Cambia Nome</button>
+    <button id="playBtn">Gioca</button>
+    <button id="chooseBirdBtn">Scegli Uccello 🐦</button>
+    <button id="difficultyBtn">Difficoltà: Facile</button>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="gameOverScreen">
+    <h2>Game Over</h2>
+    <p id="finalScore"></p>
+    <p id="finalRecord"></p>
+    <div class="gameover-buttons">
+      <button id="retryBtn">Riprova</button>
+      <button id="menuBtn">Menu</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    // 🔁 Pulsante Cambia Nome
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("changeNameBtn");
+      btn.addEventListener("click", () => {
+        const newName = prompt("✏️ Inserisci un nuovo nome giocatore:");
+        if (newName && newName.trim() !== "") {
+          localStorage.setItem("playerName", newName);
+          document.getElementById("playerDisplay").textContent = `👤 ${newName}`;
+          alert("✅ Nome aggiornato!");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
